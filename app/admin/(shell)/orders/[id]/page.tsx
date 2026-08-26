@@ -1,13 +1,32 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { Field, Textarea } from "@/components/ui/Field";
-import { Input } from "@/components/ui/Field";
+import { Field, Input, Textarea } from "@/components/ui/Field";
 import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { Timeline } from "@/components/ui/Timeline";
 import { Placeholder, KV, Split, HLine } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
+import { adminOrders, findAdminOrder, findDealer, adminDealers } from "@/lib/mock";
+
+// The mock data set is fixed, so anything outside it is a genuine 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return adminOrders.map((o) => ({ id: o.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const order = findAdminOrder(id);
+  return { title: order ? `سفارش ${order.id}` : "سفارش یافت نشد" };
+}
 
 export default async function AdminOrderDetailPage({
   params,
@@ -15,13 +34,23 @@ export default async function AdminOrderDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const orderId = decodeURIComponent(id);
+  const order = findAdminOrder(id);
+  if (!order) notFound();
+
+  const dealerRow =
+    adminDealers.find((d) => d.name === order.dealer) ?? findDealer("D-1042");
+  const blocked = order.status === "بلاک اعتباری";
+  const freeCredit = dealerRow ? 300_000_000 - dealerRow.balance : 0;
 
   return (
     <>
       <PageHeader
-        title={<>سفارش <span className="font-mono">{orderId}</span></>}
-        subtitle="نمایندگی فارس · کارشناس ۲ · ثبت ۲۹ آبان"
+        title={
+          <>
+            سفارش <span className="num">{order.id}</span>
+          </>
+        }
+        subtitle={`${order.dealer} · ${order.rep} · ثبت ${order.date}`}
         actions={
           <>
             <Button>چاپ</Button>
@@ -31,22 +60,25 @@ export default async function AdminOrderDetailPage({
         }
       />
 
-      <Card className="border-stop bg-stop-soft">
-        <Split>
-          <Chip tone="stop">بلاک اعتباری</Chip>
-          <span className="text-[12.5px]">
-            مبلغ سفارش {formatRial(91_000_000)} از اعتبار آزاد {formatRial(12_000_000)} بیشتر است.
-          </span>
-          <HLine />
-          <Button size="sm">افزایش موقت سقف</Button>
-          <Button size="sm">آزادسازی یک‌باره</Button>
-        </Split>
-      </Card>
+      {blocked && (
+        <Card className="border-stop bg-stop-soft">
+          <Split>
+            <Chip tone="stop">بلاک اعتباری</Chip>
+            <span className="text-[12.5px]">
+              مبلغ سفارش <span className="num">{formatRial(order.amount)}</span> از
+              اعتبار آزاد <span className="num">{formatRial(freeCredit)}</span> بیشتر است.
+            </span>
+            <HLine />
+            <Button size="sm">افزایش موقت سقف</Button>
+            <Button size="sm">آزادسازی یک‌باره</Button>
+          </Split>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[2fr_1fr]">
         <div className="flex flex-col gap-3.5">
           <Card padded={false}>
-            <TableWrap>
+            <TableWrap caption={`اقلام سفارش ${order.id}`}>
               <Thead>
                 <Tr>
                   <Th>کالا</Th>
@@ -62,29 +94,47 @@ export default async function AdminOrderDetailPage({
                 <Tr>
                   <Td>نام کالا نمونه ۱</Td>
                   <Td numeric>۲۰</Td>
-                  <Td><Chip tone="ok">۱۴۰</Chip></Td>
+                  <Td>
+                    <Chip tone="ok">۱۴۰</Chip>
+                  </Td>
                   <Td numeric>{formatRial(1_240_000)}</Td>
                   <Td numeric>۸٪</Td>
                   <Td numeric>{formatRial(22_816_000)}</Td>
-                  <Td><Input defaultValue={20} className="w-14 text-center" /></Td>
+                  <Td>
+                    <Field label="تعداد تأییدشدهٔ کالای نمونه ۱" srLabel>
+                      <Input defaultValue={20} className="w-14 text-center" />
+                    </Field>
+                  </Td>
                 </Tr>
                 <Tr>
                   <Td>نام کالا نمونه ۵</Td>
                   <Td numeric>۵۰</Td>
-                  <Td><Chip tone="warn">۳۲</Chip></Td>
+                  <Td>
+                    <Chip tone="warn">۳۲</Chip>
+                  </Td>
                   <Td numeric>{formatRial(410_000)}</Td>
                   <Td numeric>۹٪</Td>
                   <Td numeric>{formatRial(18_655_000)}</Td>
-                  <Td><Input defaultValue={32} className="w-14 text-center" /></Td>
+                  <Td>
+                    <Field label="تعداد تأییدشدهٔ کالای نمونه ۵" srLabel>
+                      <Input defaultValue={32} className="w-14 text-center" />
+                    </Field>
+                  </Td>
                 </Tr>
                 <Tr>
                   <Td>نام کالا نمونه ۷</Td>
                   <Td numeric>۱۵</Td>
-                  <Td><Chip tone="ok">۹۰</Chip></Td>
+                  <Td>
+                    <Chip tone="ok">۹۰</Chip>
+                  </Td>
                   <Td numeric>{formatRial(3_200_000)}</Td>
                   <Td numeric>۵٪</Td>
                   <Td numeric>{formatRial(45_600_000)}</Td>
-                  <Td><Input defaultValue={15} className="w-14 text-center" /></Td>
+                  <Td>
+                    <Field label="تعداد تأییدشدهٔ کالای نمونه ۷" srLabel>
+                      <Input defaultValue={15} className="w-14 text-center" />
+                    </Field>
+                  </Td>
                 </Tr>
               </Tbody>
             </TableWrap>
@@ -106,8 +156,16 @@ export default async function AdminOrderDetailPage({
             <CardTitle>یادداشت‌ها و تاریخچه</CardTitle>
             <Timeline
               steps={[
-                { title: "ثبت توسط کارشناس ۲ از طرف نماینده", detail: "۲۹ آبان · ۱۱:۲۰", state: "done" },
-                { title: "بلاک خودکار اعتباری", detail: "۲۹ آبان · ۱۱:۲۰ · سامانه", state: "now" },
+                {
+                  title: `ثبت توسط ${order.rep} از طرف نماینده`,
+                  detail: `${order.date} · ۱۱:۲۰`,
+                  state: "done",
+                },
+                {
+                  title: blocked ? "بلاک خودکار اعتباری" : order.status,
+                  detail: `${order.date} · ۱۱:۲۰ · سامانه`,
+                  state: "now",
+                },
               ]}
             />
             <Field label="افزودن یادداشت داخلی">
@@ -119,19 +177,20 @@ export default async function AdminOrderDetailPage({
         <div className="flex flex-col gap-3.5">
           <Card>
             <CardTitle>نماینده</CardTitle>
-            <KV label="نام" value="نمایندگی فارس" />
-            <KV label="سطح" value="طلایی" />
-            <KV label="سقف اعتبار" value={formatRial(300_000_000)} />
-            <KV label="مصرف‌شده" value={formatRial(288_000_000)} />
-            <KV label="معوق" value="۰" />
-            <Button size="sm" href="/admin/dealers/D-1008">پروندهٔ کامل نماینده</Button>
+            <KV label="نام" value={order.dealer} />
+            <KV label="سطح" value={dealerRow?.level ?? "—"} />
+            <KV label="مانده" value={formatRial(dealerRow?.balance ?? 0)} />
+            <KV label="معوق" value={formatRial(dealerRow?.overdue ?? 0)} />
+            <Button size="sm" href={`/admin/dealers/${dealerRow?.id ?? "D-1042"}`}>
+              پروندهٔ کامل نماینده
+            </Button>
           </Card>
           <Card>
             <CardTitle>خلاصهٔ مالی</CardTitle>
-            <KV label="جمع کالا" value={formatRial(87_071_000)} />
-            <KV label="مالیات" value={formatRial(7_836_000)} />
+            <KV label="جمع کالا" value={formatRial(order.amount / 1.09 - 2_100_000)} />
+            <KV label="مالیات" value={formatRial(order.amount - order.amount / 1.09)} />
             <KV label="حمل" value={formatRial(2_100_000)} />
-            <KV label="جمع" value={formatRial(97_007_000)} total />
+            <KV label="جمع" value={formatRial(order.amount)} total />
           </Card>
         </div>
       </div>

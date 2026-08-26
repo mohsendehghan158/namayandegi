@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -5,6 +6,8 @@ import { TableWrap, Thead, Tbody, Tr, Th, Td, LinkRow } from "@/components/ui/Ta
 import { FiltersBar, FilterPill, Pager } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { adminOrders } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "سفارش‌ها" };
 
 export default function AdminOrdersPage() {
   return (
@@ -41,7 +44,7 @@ export default function AdminOrdersPage() {
         </Thead>
         <Tbody>
           {adminOrders.map((o) => (
-            <LinkRow key={o.id} href={`/admin/orders/${encodeURIComponent(o.id)}`}>
+            <LinkRow key={o.id} href={`/admin/orders/${o.slug}`}>
               <Td className="font-mono">{o.id}</Td>
               <Td>{o.date}</Td>
               <Td>{o.dealer}</Td>

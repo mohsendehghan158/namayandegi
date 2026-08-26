@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card, CardTitle } from "@/components/ui/Card";
@@ -6,7 +8,24 @@ import { Input } from "@/components/ui/Field";
 import { Placeholder, HLine, Split } from "@/components/ui/Misc";
 import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { formatRial } from "@/lib/format";
-import { productVariants, priceBreaks } from "@/lib/mock";
+import { productVariants, priceBreaks, products, findProduct } from "@/lib/mock";
+
+// The mock data set is fixed, so anything outside it is a genuine 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return products.map((p) => ({ sku: p.sku }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ sku: string }>;
+}): Promise<Metadata> {
+  const { sku } = await params;
+  const product = findProduct(sku);
+  return { title: product ? product.name : "کالا یافت نشد" };
+}
 
 export default async function ProductDetailPage({
   params,
@@ -14,14 +33,16 @@ export default async function ProductDetailPage({
   params: Promise<{ sku: string }>;
 }) {
   const { sku } = await params;
+  const product = findProduct(sku);
+  if (!product) notFound();
 
   return (
     <>
       <PageHeader
-        title="نام کالا نمونه ۴"
+        title={product.name}
         subtitle={
           <>
-            <span className="en">{sku}</span> · برند نمونه · گروه: لوازم جانبی
+            <span className="en">{product.sku}</span> · {product.brand} · گروه: {product.group}
           </>
         }
         actions={<Button href="/portal/catalog">بازگشت به کاتالوگ</Button>}

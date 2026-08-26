@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,8 @@ import { Field, Input } from "@/components/ui/Field";
 import { Placeholder, FiltersBar, FilterPill, Pager } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { products } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "کاتالوگ کالا" };
 
 export default function CatalogPage() {
   return (
@@ -70,8 +73,13 @@ export default function CatalogPage() {
               </Button>
             ) : (
               <div className="flex gap-2">
-                <Field label="" className="flex-1">
-                  <Input defaultValue={1} className="text-center" />
+                <Field label={`تعداد ${p.name}`} srLabel className="flex-1">
+                  <Input
+                    type="number"
+                    min={1}
+                    defaultValue={1}
+                    className="text-center"
+                  />
                 </Field>
                 <Button variant="primary" size="sm">
                   افزودن

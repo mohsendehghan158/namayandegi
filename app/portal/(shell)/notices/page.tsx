@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -5,6 +6,8 @@ import { Chip } from "@/components/ui/Chip";
 import { Rows, Row } from "@/components/ui/Rows";
 import { Placeholder, Split, HLine } from "@/components/ui/Misc";
 import { notices } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "بخشنامه‌ها" };
 
 export default function NoticesPage() {
   const featured = notices[0];

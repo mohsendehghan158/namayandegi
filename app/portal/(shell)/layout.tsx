@@ -14,6 +14,7 @@ export default function PortalShellLayout({
       groups={portalNav}
       brand="لوگو شرکت"
       user={dealer.name}
+      searchLabel="جستجوی کالا، کد یا بارکد…"
       switchLabel="پنل شرکت"
       switchHref="/admin"
       alert={

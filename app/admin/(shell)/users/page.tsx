@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -5,6 +6,8 @@ import { Chip } from "@/components/ui/Chip";
 import { Tabs } from "@/components/ui/Tabs";
 import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { companyUsers } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "کاربران و نقش‌ها" };
 
 function CompanyUsersTab() {
   return (

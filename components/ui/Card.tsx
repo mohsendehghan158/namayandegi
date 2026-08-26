@@ -1,16 +1,20 @@
 import { HTMLAttributes, ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
 export function Card({
-  className = "",
+  className,
   muted = false,
   padded = true,
   ...props
 }: HTMLAttributes<HTMLDivElement> & { muted?: boolean; padded?: boolean }) {
   return (
     <div
-      className={`flex flex-col gap-3 rounded-lg border border-line ${
-        muted ? "bg-sub" : "bg-frame"
-      } ${padded ? "p-4" : ""} min-w-0 ${className}`}
+      className={cn(
+        "flex min-w-0 flex-col gap-3 rounded-lg border border-line",
+        muted ? "bg-sub" : "bg-frame",
+        padded && "p-4",
+        className
+      )}
       {...props}
     />
   );
@@ -19,15 +23,20 @@ export function Card({
 export function CardTitle({
   children,
   right,
-  className = "",
+  className,
+  as: Tag = "h2",
 }: {
   children: ReactNode;
   right?: ReactNode;
   className?: string;
+  as?: "h2" | "h3";
 }) {
   return (
-    <h3
-      className={`m-0 flex items-center gap-2 text-[13.5px] font-semibold text-ink ${className}`}
+    <Tag
+      className={cn(
+        "m-0 flex items-center gap-2 text-[13.5px] font-semibold text-ink",
+        className
+      )}
     >
       {children}
       {right && (
@@ -35,6 +44,6 @@ export function CardTitle({
           {right}
         </span>
       )}
-    </h3>
+    </Tag>
   );
 }

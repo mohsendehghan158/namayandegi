@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,8 @@ import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { Rows, Row } from "@/components/ui/Rows";
 import { FiltersBar, FilterPill } from "@/components/ui/Misc";
 import { inventory, expiringReservations } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "موجودی و رزرو" };
 
 function StockTab() {
   return (

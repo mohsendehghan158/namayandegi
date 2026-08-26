@@ -1,7 +1,22 @@
 import { HTMLAttributes, ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
-export function Rows({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col">{children}</div>;
+/**
+ * Dividers live on the list, not the item, so they still render correctly when
+ * each row is wrapped in a link or a padding element.
+ */
+export function Rows({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex flex-col divide-y divide-line2", className)}>
+      {children}
+    </div>
+  );
 }
 
 export function Row({
@@ -9,7 +24,7 @@ export function Row({
   subtitle,
   end,
   thumb,
-  className = "",
+  className,
   ...props
 }: Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
   title: ReactNode;
@@ -19,7 +34,10 @@ export function Row({
 }) {
   return (
     <div
-      className={`flex items-center gap-3 border-b border-line2 py-2.5 text-[12.5px] last:border-b-0 ${className}`}
+      className={cn(
+        "flex items-center gap-3 py-2.5 text-[12.5px]",
+        className
+      )}
       {...props}
     >
       {thumb}
@@ -32,10 +50,13 @@ export function Row({
   );
 }
 
-export function Thumb({ className = "" }: { className?: string }) {
+export function Thumb({ className }: { className?: string }) {
   return (
     <span
-      className={`hatched h-11 w-11 shrink-0 rounded-md border border-dashed border-line ${className}`}
+      className={cn(
+        "hatched h-11 w-11 shrink-0 rounded-md border border-dashed border-line",
+        className
+      )}
     />
   );
 }

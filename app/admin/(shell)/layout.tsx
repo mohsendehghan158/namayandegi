@@ -12,6 +12,7 @@ export default function AdminShellLayout({
       groups={adminNav}
       brand="پنل شرکت"
       user="مدیر فروش"
+      searchLabel="جستجوی نماینده، سفارش، کالا، فاکتور…"
       switchLabel="پرتال نماینده"
       switchHref="/portal"
       alert={<Chip tone="stop">۹ سفارش منتظر تأیید</Chip>}

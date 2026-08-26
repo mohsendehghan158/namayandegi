@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Placeholder, FiltersBar, FilterPill } from "@/components/ui/Misc";
+
+export const metadata: Metadata = { title: "کتابخانهٔ دانلود" };
 
 const files = [
   { type: "PDF", title: "کاتالوگ عمومی ۱۴۰۴", meta: "۱۴ مگابایت", action: "دانلود" },

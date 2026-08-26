@@ -17,9 +17,8 @@ export function Stat({
         {label}
         {labelExtra}
       </span>
-      <span className="text-xl font-semibold text-ink num" style={{ direction: "rtl" }}>
-        {value}
-      </span>
+      {/* .num keeps the figure LTR and tabular so columns of stats line up. */}
+      <span className="num text-xl font-semibold text-ink">{value}</span>
       {detail && <span className="text-[11px] text-ink4">{detail}</span>}
     </div>
   );

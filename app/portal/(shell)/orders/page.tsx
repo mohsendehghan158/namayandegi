@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -6,6 +7,8 @@ import { TableWrap, Thead, Tbody, Tr, Th, Td, LinkRow } from "@/components/ui/Ta
 import { FiltersBar, FilterPill, Pager } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { orders, orderStatusLabel, orderStatusTone } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "سفارش‌های من" };
 
 function OrdersTable() {
   return (
@@ -31,7 +34,7 @@ function OrdersTable() {
         </Thead>
         <Tbody>
           {orders.map((o) => (
-            <LinkRow key={o.id} href={`/portal/orders/${encodeURIComponent(o.id)}`}>
+            <LinkRow key={o.id} href={`/portal/orders/${o.slug}`}>
               <Td className="font-mono">{o.id}</Td>
               <Td>{o.date}</Td>
               <Td numeric>{o.rows}</Td>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -5,6 +6,8 @@ import { TableWrap, Thead, Tbody, Tr, Th, Td, LinkRow } from "@/components/ui/Ta
 import { FiltersBar, FilterPill, Pager } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { adminDealers } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "نمایندگان" };
 
 export default function DealersPage() {
   return (

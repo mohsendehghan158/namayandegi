@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,8 @@ import { Tabs } from "@/components/ui/Tabs";
 import { Rows, Row } from "@/components/ui/Rows";
 import { KV } from "@/components/ui/Misc";
 import { dealer } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "پروفایل نمایندگی" };
 
 function BaseInfoTab() {
   return (

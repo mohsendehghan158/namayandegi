@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+
+export const metadata: Metadata = { title: "سفارش ثبت شد" };
 
 export default function OrderConfirmationPage() {
   return (

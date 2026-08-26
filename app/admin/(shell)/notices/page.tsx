@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,8 @@ import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Placeholder, Split, HLine } from "@/components/ui/Misc";
 import { adminNotices } from "@/lib/mock";
 import { toPersianDigits } from "@/lib/format";
+
+export const metadata: Metadata = { title: "بخشنامه‌ها" };
 
 export default function AdminNoticesPage() {
   return (

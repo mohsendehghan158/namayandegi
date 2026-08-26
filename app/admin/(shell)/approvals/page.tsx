@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -5,6 +6,8 @@ import { Tabs } from "@/components/ui/Tabs";
 import { TableWrap, Thead, Tbody, Tr, Th, Td, LinkRow, StopClick } from "@/components/ui/Table";
 import { formatRial } from "@/lib/format";
 import { approvalQueue } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "کارتابل تأیید سفارش" };
 
 function ApprovalTable() {
   return (
@@ -23,7 +26,7 @@ function ApprovalTable() {
       </Thead>
       <Tbody>
         {approvalQueue.map((a) => (
-          <LinkRow key={a.order} href={`/admin/orders/${encodeURIComponent(a.order)}`}>
+          <LinkRow key={a.order} href={`/admin/orders/${a.orderSlug}`}>
             <Td>
               <StopClick>
                 <input type="checkbox" />

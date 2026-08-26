@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -5,6 +6,8 @@ import { Chip } from "@/components/ui/Chip";
 import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { KV, ProgressBar } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
+
+export const metadata: Metadata = { title: "سبد خرید" };
 
 const lines = [
   { name: "نام کالا نمونه ۱", unit: "کارتن ۱۲", qty: 5, price: 1_240_000, discount: "۵٪", total: 5_890_000 },

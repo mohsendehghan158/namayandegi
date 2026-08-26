@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -8,6 +9,8 @@ import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { Placeholder, Split } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { receipts } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "فاکتور و پرداخت" };
 
 function ReceiptsTab() {
   return (

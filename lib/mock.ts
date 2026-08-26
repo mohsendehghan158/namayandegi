@@ -123,6 +123,7 @@ export const orderStatusTone: Record<OrderStatus, "ok" | "warn" | "stop" | "defa
 export const orders = [
   {
     id: "۱۴۰۴-۰۸۳۰",
+    slug: "1404-0830",
     date: "۳۰ آبان",
     rows: 7,
     amount: 30_888_000,
@@ -132,6 +133,7 @@ export const orders = [
   },
   {
     id: "۱۴۰۴-۰۸۲۱",
+    slug: "1404-0821",
     date: "۲۱ آبان",
     rows: 12,
     amount: 31_200_000,
@@ -141,6 +143,7 @@ export const orders = [
   },
   {
     id: "۱۴۰۴-۰۸۱۴",
+    slug: "1404-0814",
     date: "۱۴ آبان",
     rows: 8,
     amount: 19_400_000,
@@ -150,6 +153,7 @@ export const orders = [
   },
   {
     id: "۱۴۰۴-۰۸۰۲",
+    slug: "1404-0802",
     date: "۲ آبان",
     rows: 23,
     amount: 77_050_000,
@@ -159,6 +163,7 @@ export const orders = [
   },
   {
     id: "۱۴۰۴-۰۷۲۶",
+    slug: "1404-0726",
     date: "۲۶ مهر",
     rows: 4,
     amount: 8_900_000,
@@ -209,18 +214,28 @@ export const adminDealers = [
 ];
 
 export const adminOrders = [
-  { id: "۱۴۰۴-۰۸۳۰", date: "۳۰ آبان", dealer: "نمایندگی البرز", rep: "کارشناس ۱", rows: 7, amount: 30_888_000, status: "بررسی اعتبار", tone: "warn" as const, warehouse: "مرکزی" },
-  { id: "۱۴۰۴-۰۸۲۹", date: "۲۹ آبان", dealer: "نمایندگی فارس", rep: "کارشناس ۲", rows: 31, amount: 91_000_000, status: "بلاک اعتباری", tone: "stop" as const, warehouse: "جنوب" },
-  { id: "۱۴۰۴-۰۸۲۸", date: "۲۸ آبان", dealer: "نمایندگی گیلان", rep: "کارشناس ۱", rows: 14, amount: 22_400_000, status: "در حال جمع‌آوری", tone: "default" as const, warehouse: "شمال" },
-  { id: "۱۴۰۴-۰۸۲۴", date: "۲۴ آبان", dealer: "نمایندگی اصفهان", rep: "کارشناس ۳", rows: 9, amount: 44_100_000, status: "ارسال شده", tone: "default" as const, warehouse: "مرکزی" },
-  { id: "۱۴۰۴-۰۸۲۱", date: "۲۱ آبان", dealer: "نمایندگی البرز", rep: "کارشناس ۱", rows: 12, amount: 13_793_000, status: "تأیید تخفیف", tone: "warn" as const, warehouse: "مرکزی" },
+  {
+    id: "۱۴۰۴-۰۸۳۰",
+    slug: "1404-0830", date: "۳۰ آبان", dealer: "نمایندگی البرز", rep: "کارشناس ۱", rows: 7, amount: 30_888_000, status: "بررسی اعتبار", tone: "warn" as const, warehouse: "مرکزی" },
+  {
+    id: "۱۴۰۴-۰۸۲۹",
+    slug: "1404-0829", date: "۲۹ آبان", dealer: "نمایندگی فارس", rep: "کارشناس ۲", rows: 31, amount: 91_000_000, status: "بلاک اعتباری", tone: "stop" as const, warehouse: "جنوب" },
+  {
+    id: "۱۴۰۴-۰۸۲۸",
+    slug: "1404-0828", date: "۲۸ آبان", dealer: "نمایندگی گیلان", rep: "کارشناس ۱", rows: 14, amount: 22_400_000, status: "در حال جمع‌آوری", tone: "default" as const, warehouse: "شمال" },
+  {
+    id: "۱۴۰۴-۰۸۲۴",
+    slug: "1404-0824", date: "۲۴ آبان", dealer: "نمایندگی اصفهان", rep: "کارشناس ۳", rows: 9, amount: 44_100_000, status: "ارسال شده", tone: "default" as const, warehouse: "مرکزی" },
+  {
+    id: "۱۴۰۴-۰۸۲۱",
+    slug: "1404-0821", date: "۲۱ آبان", dealer: "نمایندگی البرز", rep: "کارشناس ۱", rows: 12, amount: 13_793_000, status: "تأیید تخفیف", tone: "warn" as const, warehouse: "مرکزی" },
 ];
 
 export const approvalQueue = [
-  { order: "۱۴۰۴-۰۸۳۰", dealer: "نمایندگی البرز", amount: 30_888_000, freeCredit: 42_000_000, reason: "کافی", reasonTone: "ok" as const, waiting: "۲ ساعت", action: "approve" as const },
-  { order: "۱۴۰۴-۰۸۲۹", dealer: "نمایندگی فارس", amount: 91_000_000, freeCredit: 12_000_000, reason: "عبور از سقف", reasonTone: "stop" as const, waiting: "۱ روز", action: "raise" as const },
-  { order: "۱۴۰۴-۰۸۲۷", dealer: "نمایندگی خراسان", amount: 19_400_000, freeCredit: 88_000_000, reason: "معوقهٔ ۱۲ میلیون", reasonTone: "stop" as const, waiting: "۲ روز", action: "release" as const },
-  { order: "۱۴۰۴-۰۸۲۱", dealer: "نمایندگی البرز", amount: 13_793_000, freeCredit: 42_000_000, reason: "تخفیف خارج از سقف", reasonTone: "warn" as const, waiting: "۹ روز", action: "approve" as const },
+  { order: "۱۴۰۴-۰۸۳۰", orderSlug: "1404-0830", dealer: "نمایندگی البرز", amount: 30_888_000, freeCredit: 42_000_000, reason: "کافی", reasonTone: "ok" as const, waiting: "۲ ساعت", action: "approve" as const },
+  { order: "۱۴۰۴-۰۸۲۹", orderSlug: "1404-0829", dealer: "نمایندگی فارس", amount: 91_000_000, freeCredit: 12_000_000, reason: "عبور از سقف", reasonTone: "stop" as const, waiting: "۱ روز", action: "raise" as const },
+  { order: "۱۴۰۴-۰۸۲۷", orderSlug: "1404-0827", dealer: "نمایندگی خراسان", amount: 19_400_000, freeCredit: 88_000_000, reason: "معوقهٔ ۱۲ میلیون", reasonTone: "stop" as const, waiting: "۲ روز", action: "release" as const },
+  { order: "۱۴۰۴-۰۸۲۱", orderSlug: "1404-0821", dealer: "نمایندگی البرز", amount: 13_793_000, freeCredit: 42_000_000, reason: "تخفیف خارج از سقف", reasonTone: "warn" as const, waiting: "۹ روز", action: "approve" as const },
 ];
 
 export const dealerRequests = {
@@ -259,13 +274,13 @@ export const inventory = [
 ];
 
 export const expiringReservations = [
-  { order: "۱۴۰۴-۰۸۲۱", dealer: "نمایندگی البرز", detail: "۱۲ عدد · رزرو تا ۲ ساعت دیگر" },
-  { order: "۱۴۰۴-۰۸۲۹", dealer: "نمایندگی فارس", detail: "۵۰ عدد · رزرو تا ۵ ساعت دیگر" },
+  { order: "۱۴۰۴-۰۸۲۱", orderSlug: "1404-0821", dealer: "نمایندگی البرز", detail: "۱۲ عدد · رزرو تا ۲ ساعت دیگر" },
+  { order: "۱۴۰۴-۰۸۲۹", orderSlug: "1404-0829", dealer: "نمایندگی فارس", detail: "۵۰ عدد · رزرو تا ۵ ساعت دیگر" },
 ];
 
 export const shipments = [
-  { id: "SH-۵۵۱۲", order: "۱۴۰۴-۰۸۲۸", dealer: "نمایندگی گیلان", warehouse: "شمال", items: 14, weight: "۸۴ کیلو", dest: "رشت", stage: "ready" as const },
-  { id: "SH-۵۵۱۰", order: "۱۴۰۴-۰۸۲۴", dealer: "نمایندگی اصفهان", warehouse: "مرکزی", items: 9, weight: "۱۲۰ کیلو", dest: "اصفهان", stage: "waybill" as const },
+  { id: "SH-۵۵۱۲", order: "۱۴۰۴-۰۸۲۸", orderSlug: "1404-0828", dealer: "نمایندگی گیلان", warehouse: "شمال", items: 14, weight: "۸۴ کیلو", dest: "رشت", stage: "ready" as const },
+  { id: "SH-۵۵۱۰", order: "۱۴۰۴-۰۸۲۴", orderSlug: "1404-0824", dealer: "نمایندگی اصفهان", warehouse: "مرکزی", items: 9, weight: "۱۲۰ کیلو", dest: "اصفهان", stage: "waybill" as const },
 ];
 
 export const receipts = [
@@ -323,3 +338,27 @@ export const todaysTasks = [
   { title: "۴ درخواست نمایندگی", detail: "۲ مورد مدارک ناقص", tone: "default" as const, tag: null, href: "/admin/dealer-requests" },
   { title: "۱۱ رزرو منقضی‌شونده", detail: "تا ۶ ساعت آینده", tone: "warn" as const, tag: "انبار", href: "/admin/inventory" },
 ];
+
+// ---------------- lookups ----------------
+// Detail pages resolve their route param through these, so an unknown id
+// renders the not-found page instead of someone else's data.
+
+export function findOrder(slug: string) {
+  return orders.find((o) => o.slug === slug);
+}
+
+export function findAdminOrder(slug: string) {
+  return adminOrders.find((o) => o.slug === slug);
+}
+
+export function findDealer(id: string) {
+  return adminDealers.find((d) => d.id === id);
+}
+
+export function findProduct(sku: string) {
+  return products.find((p) => p.sku === sku);
+}
+
+export function findAdminProduct(sku: string) {
+  return adminProducts.find((p) => p.sku === sku);
+}

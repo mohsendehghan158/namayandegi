@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# سامانه نمایندگان
 
-## Getting Started
+فرانت‌اند پرتال خرید نمایندگان و پنل مدیریت شرکت، با Next.js.
 
-First, run the development server:
+دو اپلیکیشن در یک کدبیس:
+
+| مسیر      | مخاطب              | پوشش                                                                    |
+| --------- | ------------------ | ----------------------------------------------------------------------- |
+| `/portal` | نمایندگی           | کاتالوگ، سفارش، سبد، پیش‌فاکتور، کارت حساب، پرداخت، مرجوعی، بخشنامه‌ها |
+| `/admin`  | پرسنل شرکت         | کارتابل تأیید، سفارش‌ها، نمایندگان، کالا و قیمت، انبار، مالی، گزارش‌ها |
+
+## اجرا
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build   # بیلد پروڈاکشن
+npm run start   # اجرای بیلد
+npm run lint    # ESLint
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ساختار
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/
+  portal/(shell)/    صفحه‌های پرتال، داخل قالب سایدبار + نوار بالا
+  portal/login/      خارج از قالب
+  admin/(shell)/     صفحه‌های پنل شرکت
+  admin/login/
+  layout.tsx         RTL، فونت‌ها، اسکریپت پوسته
+  globals.css        توکن‌های رنگ و پوستهٔ روشن/تیره
+components/
+  layout/            AppShell، Sidebar، Topbar، ThemeToggle
+  ui/                کامپوننت‌های مشترک
+  admin/             فرم‌های مشترک پنل
+lib/
+  mock.ts            دادهٔ نمونه + توابع lookup
+  format.ts          قالب‌بندی عدد فارسی
+  nav.ts             ساختار منو
+  cn.ts              ادغام کلاس‌های Tailwind
+```
 
-## Learn More
+## نکته‌های پیاده‌سازی
 
-To learn more about Next.js, take a look at the following resources:
+**داده.** همه‌چیز از `lib/mock.ts` می‌آید و هیچ درخواست شبکه‌ای در کار نیست. برای
+اتصال به بک‌اند، توابع `findOrder`، `findDealer` و `findProduct` نقطهٔ شروع‌اند —
+صفحه‌های جزئیات فقط از همین‌ها استفاده می‌کنند و روی نبودن رکورد `notFound()`
+می‌دهند.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**راست‌به‌چپ.** `dir="rtl"` روی `<html>` تنظیم شده و در استایل‌ها از خصوصیت‌های
+منطقی (`ms-*`، `pe-*`، `border-s`) استفاده می‌شود، نه چپ و راست فیزیکی. اعداد با
+کلاس `.num` جدا می‌شوند تا در متن راست‌به‌چپ درست و هم‌تراز نمایش داده شوند.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**پوسته.** سه حالت دارد: روشن، تیره، و هماهنگ با سیستم. انتخاب کاربر در
+`localStorage` می‌ماند و اسکریپتی در `<head>` آن را پیش از اولین رنگ‌آمیزی اعمال
+می‌کند تا صفحه پرش رنگ نداشته باشد.
 
-## Deploy on Vercel
+**کلاس‌ها.** کامپوننت‌ها `className` ورودی را با `cn()` ادغام می‌کنند
+(`tailwind-merge`)، بنابراین کلاس فراخوان همیشه بر کلاس پایه غلبه می‌کند.
+مستقیم رشته‌ها را به هم نچسبانید.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**دسترسی‌پذیری.** هر صفحه یک `h1` دارد (از طریق `PageHeader`) و عنوان‌های داخل
+کارت از `h2` شروع می‌شوند. ردیف‌های کلیک‌شوندهٔ جدول با `Enter` و `Space` هم کار
+می‌کنند. زبانه‌ها از الگوی ARIA پیروی می‌کنند و با کلیدهای جهت‌دار جابه‌جا
+می‌شوند.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## آنچه هنوز نیست
+
+این لایه فقط فرانت است. اتصال به ERP، سامانهٔ مودیان، درگاه پرداخت و احراز هویت
+واقعی پیاده نشده‌اند.

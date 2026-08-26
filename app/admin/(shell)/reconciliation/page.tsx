@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -5,6 +6,8 @@ import { Stat } from "@/components/ui/Stat";
 import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { formatRial } from "@/lib/format";
 import { reconciliation } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "مغایرت‌گیری" };
 
 export default function ReconciliationPage() {
   return (

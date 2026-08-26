@@ -9,6 +9,7 @@ export function AppShell({
   brand,
   user,
   alert,
+  searchLabel,
   switchLabel,
   switchHref,
   children,
@@ -17,16 +18,21 @@ export function AppShell({
   brand: string;
   user: string;
   alert?: ReactNode;
+  searchLabel: string;
   switchLabel: string;
   switchHref: string;
   children: ReactNode;
 }) {
   return (
     <div className="min-h-screen bg-paper">
-      <div className="flex items-center gap-3 border-b border-line bg-frame px-4.5 py-2">
+      <a href="#main" className="skip-link">
+        پرش به محتوای اصلی
+      </a>
+
+      <header className="flex items-center gap-3 border-b border-line bg-frame px-4.5 py-2">
         <Link
           href="/"
-          className="font-mono text-[11px] tracking-wider text-ink3 uppercase"
+          className="font-mono text-[11px] tracking-wider text-ink3 uppercase hover:text-ink2"
         >
           سامانه نمایندگان
         </Link>
@@ -37,13 +43,16 @@ export function AppShell({
         >
           {switchLabel}
         </Link>
-      </div>
+      </header>
+
       <div className="p-4.5">
         <div className="flex min-h-[calc(100vh-110px)] flex-col overflow-hidden rounded-xl border border-line bg-frame md:flex-row">
           <Sidebar groups={groups} brand={brand} />
           <div className="flex min-w-0 flex-1 flex-col">
-            <Topbar user={user} alert={alert} />
-            <div className="flex flex-1 flex-col gap-4 p-5">{children}</div>
+            <Topbar user={user} alert={alert} searchLabel={searchLabel} />
+            <main id="main" className="flex flex-1 flex-col gap-4 p-5">
+              {children}
+            </main>
           </div>
         </div>
       </div>

@@ -1,11 +1,13 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { Tag } from "@/components/ui/Misc";
 import { Field, Select } from "@/components/ui/Field";
 import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
-import { Placeholder } from "@/components/ui/Misc";
+import { Placeholder, Tag } from "@/components/ui/Misc";
+
+export const metadata: Metadata = { title: "مرجوعی" };
 
 export default function ReturnsPage() {
   return (

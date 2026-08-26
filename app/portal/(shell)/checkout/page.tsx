@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -6,6 +7,8 @@ import { Field, Select, Textarea } from "@/components/ui/Field";
 import { Rows, Row } from "@/components/ui/Rows";
 import { KV, Placeholder } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
+
+export const metadata: Metadata = { title: "بررسی و ثبت نهایی" };
 
 export default function CheckoutPage() {
   return (

@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Field, Select } from "@/components/ui/Field";
 import { Rows, Row } from "@/components/ui/Rows";
 import { Placeholder, Split } from "@/components/ui/Misc";
+
+export const metadata: Metadata = { title: "گزارش‌ها" };
 
 const groups = [
   {

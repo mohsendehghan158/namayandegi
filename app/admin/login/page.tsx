@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Field";
+
+export const metadata: Metadata = { title: "ورود پرسنل شرکت" };
 
 export default function AdminLoginPage() {
   return (

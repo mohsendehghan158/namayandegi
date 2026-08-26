@@ -14,7 +14,3 @@ export function formatNumber(value: number): string {
 export function formatRial(value: number): string {
   return formatNumber(value);
 }
-
-export function formatPercent(value: number): string {
-  return `${toPersianDigits(value)}٪`;
-}

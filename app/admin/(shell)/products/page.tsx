@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -6,6 +7,8 @@ import { Thumb } from "@/components/ui/Rows";
 import { FiltersBar, FilterPill } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { adminProducts } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "کالاها" };
 
 export default function AdminProductsPage() {
   return (

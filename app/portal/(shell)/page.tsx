@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Stat } from "@/components/ui/Stat";
@@ -8,6 +9,8 @@ import { Rows, Row, Thumb } from "@/components/ui/Rows";
 import { Placeholder } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { dealer, orders, notices, orderStatusLabel, orderStatusTone } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "داشبورد" };
 
 export default function PortalDashboardPage() {
   const recentOrders = orders.slice(0, 3);
@@ -45,7 +48,7 @@ export default function PortalDashboardPage() {
           </CardTitle>
           <Rows>
             {recentOrders.map((o) => (
-              <Link key={o.id} href={`/portal/orders/${encodeURIComponent(o.id)}`}>
+              <Link key={o.id} href={`/portal/orders/${o.slug}`}>
                 <Row
                   title={`سفارش ${o.id}`}
                   subtitle={`${o.rows} ردیف · ${formatRial(o.amount)} ریال`}
@@ -61,7 +64,7 @@ export default function PortalDashboardPage() {
           <Rows>
             {unreadNotices.map((n) => (
               <Link key={n.id} href="/portal/notices">
-                <Row title={n.title} subtitle={`${n.date} پیش`} className="cursor-pointer hover:bg-sub" />
+                <Row title={n.title} subtitle={n.date} className="cursor-pointer hover:bg-sub" />
               </Link>
             ))}
           </Rows>

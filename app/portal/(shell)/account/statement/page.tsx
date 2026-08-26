@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card, CardTitle } from "@/components/ui/Card";
@@ -8,6 +9,8 @@ import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { Rows, Row } from "@/components/ui/Rows";
 import { formatRial } from "@/lib/format";
 import { statementEntries, upcomingDue } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "کارت حساب" };
 
 function LedgerTable() {
   return (

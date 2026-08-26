@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Field";
 import { HLine } from "@/components/ui/Misc";
+
+export const metadata: Metadata = { title: "ورود نمایندگان" };
 
 export default function PortalLoginPage() {
   return (

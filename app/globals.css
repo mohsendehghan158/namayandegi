@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Light palette. Every token is defined here so that the un-stamped (system)
+   state always has a complete set; the blocks below only redefine them. */
 :root {
   --paper: #eceef0;
   --frame: #ffffff;
@@ -14,8 +16,8 @@
   --hatch: #dfe3e5;
   --accent: #a63d2f;
   --accent-soft: #f6e4e1;
-  --solid: #282d31;
-  --solid-fg: #ffffff;
+  --invert: #282d31;
+  --invert-fg: #ffffff;
   --ok: #3e6b4e;
   --ok-soft: #e6efe9;
   --warn: #8a6220;
@@ -24,8 +26,9 @@
   --stop-soft: #f5e5e3;
 }
 
+/* System dark, unless the user explicitly chose light. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #0d0f10;
     --frame: #16191a;
     --sub: #1c2022;
@@ -39,8 +42,8 @@
     --hatch: #212628;
     --accent: #e0897a;
     --accent-soft: #2c1c19;
-    --solid: #dfe4e6;
-    --solid-fg: #15181a;
+    --invert: #dfe4e6;
+    --invert-fg: #15181a;
     --ok: #7fb08f;
     --ok-soft: #17231c;
     --warn: #c79b52;
@@ -50,9 +53,34 @@
   }
 }
 
+/* Explicit dark choice wins over a light OS setting. */
+:root[data-theme="dark"] {
+  --paper: #0d0f10;
+  --frame: #16191a;
+  --sub: #1c2022;
+  --sub2: #232729;
+  --ink: #e6e9ea;
+  --ink2: #aab2b6;
+  --ink3: #7e888d;
+  --ink4: #5d666a;
+  --line: #2c3134;
+  --line2: #232829;
+  --hatch: #212628;
+  --accent: #e0897a;
+  --accent-soft: #2c1c19;
+  --invert: #dfe4e6;
+  --invert-fg: #15181a;
+  --ok: #7fb08f;
+  --ok-soft: #17231c;
+  --warn: #c79b52;
+  --warn-soft: #251f14;
+  --stop: #d08078;
+  --stop-soft: #2a1917;
+}
+
 @theme inline {
-  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --color-paper: var(--paper);
   --color-frame: var(--frame);
@@ -67,8 +95,8 @@
   --color-hatch: var(--hatch);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-solid: var(--solid);
-  --color-solid-fg: var(--solid-fg);
+  --color-invert: var(--invert);
+  --color-invert-fg: var(--invert-fg);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
@@ -78,7 +106,15 @@
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -104,13 +140,13 @@ body {
   border-radius: 4px;
 }
 
+/* Digits stay LTR and line up in columns, even inside RTL text. */
 .num {
   font-variant-numeric: tabular-nums;
   font-family: var(--font-mono);
   font-size: 0.92em;
   unicode-bidi: isolate;
   direction: ltr;
-  display: inline-block;
 }
 
 .en {
@@ -126,6 +162,23 @@ body {
     var(--hatch) 0 6px,
     transparent 6px 12px
   );
+}
+
+/* Keyboard-only shortcut past the sidebar. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -60px;
+  z-index: 100;
+  border-radius: 6px;
+  background: var(--invert);
+  color: var(--invert-fg);
+  padding: 8px 16px;
+  font-size: 13px;
+  transition: top 0.15s;
+}
+.skip-link:focus {
+  top: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

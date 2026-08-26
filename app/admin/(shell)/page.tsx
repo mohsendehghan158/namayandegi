@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Stat } from "@/components/ui/Stat";
 import { Card, CardTitle } from "@/components/ui/Card";
@@ -5,6 +7,8 @@ import { Chip } from "@/components/ui/Chip";
 import { Rows, Row } from "@/components/ui/Rows";
 import { Placeholder, ProgressBar } from "@/components/ui/Misc";
 import { topDealers, churnRisk, todaysTasks } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "داشبورد مدیریت" };
 
 export default function AdminDashboardPage() {
   return (
@@ -35,14 +39,14 @@ export default function AdminDashboardPage() {
           <CardTitle>کارهای امروز</CardTitle>
           <Rows>
             {todaysTasks.map((t) => (
-              <a key={t.title} href={t.href}>
+              <Link key={t.title} href={t.href}>
                 <Row
                   title={t.title}
                   subtitle={t.detail}
                   end={t.tag && <Chip tone={t.tone}>{t.tag}</Chip>}
                   className="cursor-pointer hover:bg-sub"
                 />
-              </a>
+              </Link>
             ))}
           </Rows>
         </Card>

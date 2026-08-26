@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -6,6 +7,8 @@ import { Rows, Row } from "@/components/ui/Rows";
 import { Field, Textarea } from "@/components/ui/Field";
 import { EmptyState, Split, HLine } from "@/components/ui/Misc";
 import { dealerRequests } from "@/lib/mock";
+
+export const metadata: Metadata = { title: "درخواست‌های نمایندگی" };
 
 export default function DealerRequestsPage() {
   return (
