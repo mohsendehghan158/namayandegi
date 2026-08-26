@@ -1,0 +1,22 @@
+import { AppShell } from "@/components/layout/AppShell";
+import { Chip } from "@/components/ui/Chip";
+import { adminNav } from "@/lib/nav";
+
+export default function AdminShellLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <AppShell
+      groups={adminNav}
+      brand="پنل شرکت"
+      user="مدیر فروش"
+      switchLabel="پرتال نماینده"
+      switchHref="/portal"
+      alert={<Chip tone="stop">۹ سفارش منتظر تأیید</Chip>}
+    >
+      {children}
+    </AppShell>
+  );
+}
