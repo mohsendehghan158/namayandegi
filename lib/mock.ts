@@ -337,6 +337,8 @@ export const todaysTasks = [
   { title: "۶ فیش در انتظار تأیید", detail: "جمع ۱۳۴ میلیون", tone: "warn" as const, tag: "مالی", href: "/admin/invoices" },
   { title: "۴ درخواست نمایندگی", detail: "۲ مورد مدارک ناقص", tone: "default" as const, tag: null, href: "/admin/dealer-requests" },
   { title: "۱۱ رزرو منقضی‌شونده", detail: "تا ۶ ساعت آینده", tone: "warn" as const, tag: "انبار", href: "/admin/inventory" },
+  { title: "۱ صورتحساب رد شده در مودیان", detail: "شناسهٔ کالا نامعتبر · اعتبار مالیاتی ندارد", tone: "stop" as const, tag: "مالیاتی", href: "/admin/tax-invoices" },
+  { title: "۱ استعلام منتظر قیمت‌گذاری", detail: "نمایندگی فارس · ۸۸ میلیون", tone: "warn" as const, tag: "فروش", href: "/admin/quotes" },
 ];
 
 // ---------------- lookups ----------------

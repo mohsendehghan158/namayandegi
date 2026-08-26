@@ -8,8 +8,10 @@ export const portalNav: NavGroup[] = [
     items: [
       { label: "کاتالوگ کالا", href: "/portal/catalog" },
       { label: "سفارش سریع", href: "/portal/quick-order" },
+      { label: "لیست‌های خرید", href: "/portal/lists" },
       { label: "سبد خرید", href: "/portal/cart", badge: "۷" },
       { label: "سفارش‌های من", href: "/portal/orders" },
+      { label: "استعلام قیمت", href: "/portal/quotes", badge: "۱" },
       { label: "پیش‌فاکتورها", href: "/portal/proforma" },
       { label: "مرجوعی", href: "/portal/returns" },
     ],
@@ -19,6 +21,14 @@ export const portalNav: NavGroup[] = [
     items: [
       { label: "کارت حساب", href: "/portal/account/statement" },
       { label: "ثبت پرداخت", href: "/portal/account/pay" },
+      { label: "چک‌های من", href: "/portal/account/checks" },
+    ],
+  },
+  {
+    label: "خدمات",
+    items: [
+      { label: "گارانتی و تعمیرات", href: "/portal/warranty" },
+      { label: "باشگاه پاداش", href: "/portal/rewards" },
     ],
   },
   {
@@ -44,6 +54,7 @@ export const adminNav: NavGroup[] = [
     items: [
       { label: "کارتابل تأیید", href: "/admin/approvals", badge: "۹" },
       { label: "سفارش‌ها", href: "/admin/orders" },
+      { label: "استعلام‌های قیمت", href: "/admin/quotes", badge: "۱" },
       { label: "حواله و ارسال", href: "/admin/shipping" },
     ],
   },
@@ -52,6 +63,7 @@ export const adminNav: NavGroup[] = [
     items: [
       { label: "نمایندگان", href: "/admin/dealers" },
       { label: "درخواست‌های نمایندگی", href: "/admin/dealer-requests", badge: "۴" },
+      { label: "پاداش و تشویق", href: "/admin/rebates" },
       { label: "بخشنامه‌ها", href: "/admin/notices" },
     ],
   },
@@ -61,20 +73,29 @@ export const adminNav: NavGroup[] = [
       { label: "کالاها", href: "/admin/products" },
       { label: "قیمت و تخفیف", href: "/admin/pricing" },
       { label: "موجودی و رزرو", href: "/admin/inventory" },
+      { label: "سهمیه‌بندی", href: "/admin/quotas" },
     ],
   },
   {
     label: "مالی",
     items: [
       { label: "فاکتور و پرداخت", href: "/admin/invoices", badge: "۶" },
+      { label: "سامانه مودیان", href: "/admin/tax-invoices", badge: "۱" },
       { label: "اعتبار و بلاک‌ها", href: "/admin/credit" },
       { label: "مغایرت‌گیری", href: "/admin/reconciliation" },
     ],
   },
   {
+    label: "خدمات پس از فروش",
+    items: [{ label: "گارانتی و سریال", href: "/admin/warranty" }],
+  },
+  {
     label: "سیستم",
     items: [
       { label: "گزارش‌ها", href: "/admin/reports" },
+      { label: "همگام‌سازی", href: "/admin/sync" },
+      { label: "اعلان‌ها", href: "/admin/notifications" },
+      { label: "گزارش ممیزی", href: "/admin/audit" },
       { label: "کاربران و نقش‌ها", href: "/admin/users" },
     ],
   },

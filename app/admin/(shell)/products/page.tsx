@@ -7,6 +7,7 @@ import { Thumb } from "@/components/ui/Rows";
 import { FiltersBar, FilterPill } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { adminProducts } from "@/lib/mock";
+import { productTaxIds } from "@/lib/mock-features";
 
 export const metadata: Metadata = { title: "کالاها" };
 
@@ -36,6 +37,7 @@ export default function AdminProductsPage() {
             <Th></Th>
             <Th>نام</Th>
             <Th>SKU</Th>
+            <Th>شناسهٔ کالا</Th>
             <Th>گروه</Th>
             <Th>واحد پایه</Th>
             <Th>تنوع</Th>
@@ -50,6 +52,15 @@ export default function AdminProductsPage() {
               <Td><Thumb className="h-7 w-7" /></Td>
               <Td>{p.name}</Td>
               <Td className="font-mono">{p.sku}</Td>
+              <Td>
+                {productTaxIds[p.sku] ? (
+                  <span className="font-mono text-[11px] text-ink3">
+                    {productTaxIds[p.sku]}
+                  </span>
+                ) : (
+                  <Chip tone="stop">ثبت نشده</Chip>
+                )}
+              </Td>
               <Td>{p.group}</Td>
               <Td>{p.unit}</Td>
               <Td numeric>{p.variants}</Td>

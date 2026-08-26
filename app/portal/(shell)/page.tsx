@@ -6,9 +6,10 @@ import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Rows, Row, Thumb } from "@/components/ui/Rows";
-import { Placeholder } from "@/components/ui/Misc";
-import { formatRial } from "@/lib/format";
+import { KV, ProgressBar } from "@/components/ui/Misc";
+import { formatRial, toPersianDigits } from "@/lib/format";
 import { dealer, orders, notices, orderStatusLabel, orderStatusTone } from "@/lib/mock";
+import { rebateStanding } from "@/lib/mock-features";
 
 export const metadata: Metadata = { title: "داشبورد" };
 
@@ -76,8 +77,22 @@ export default function PortalDashboardPage() {
 
       <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
         <Card>
-          <CardTitle>خرید ۶ ماه اخیر</CardTitle>
-          <Placeholder height={150}>نمودار میله‌ای — مبلغ خرید به تفکیک ماه</Placeholder>
+          <CardTitle
+            right={
+              <Link href="/portal/rewards" className="cursor-pointer hover:text-ink2">
+                باشگاه پاداش ›
+              </Link>
+            }
+          >
+            پاداش این دوره
+          </CardTitle>
+          <KV label="خرید دوره" value={formatRial(rebateStanding.volume)} />
+          <KV label="پلهٔ فعلی" value={`${rebateStanding.currentTier} · ${toPersianDigits(rebateStanding.currentRate)}٪`} />
+          <ProgressBar percent={71} label="پیشرفت تا پلهٔ بعد" />
+          <span className="text-[11.5px] text-ink3">
+            {formatRial(rebateStanding.toNextTier)} ریال تا {rebateStanding.nextTier} —
+            نرخ به کل خرید دوره اعمال می‌شود.
+          </span>
         </Card>
         <Card>
           <CardTitle>سفارش مجدد سریع</CardTitle>

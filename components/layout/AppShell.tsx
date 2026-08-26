@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import type { NavGroup } from "@/lib/nav";
+import type { InboxItem } from "@/lib/mock-features";
 
 export function AppShell({
   groups,
@@ -12,6 +13,8 @@ export function AppShell({
   searchLabel,
   switchLabel,
   switchHref,
+  app,
+  inbox,
   children,
 }: {
   groups: NavGroup[];
@@ -21,6 +24,8 @@ export function AppShell({
   searchLabel: string;
   switchLabel: string;
   switchHref: string;
+  app: "portal" | "admin";
+  inbox: InboxItem[];
   children: ReactNode;
 }) {
   return (
@@ -49,7 +54,13 @@ export function AppShell({
         <div className="flex min-h-[calc(100vh-110px)] flex-col overflow-hidden rounded-xl border border-line bg-frame md:flex-row">
           <Sidebar groups={groups} brand={brand} />
           <div className="flex min-w-0 flex-1 flex-col">
-            <Topbar user={user} alert={alert} searchLabel={searchLabel} />
+            <Topbar
+              user={user}
+              alert={alert}
+              searchLabel={searchLabel}
+              app={app}
+              inbox={inbox}
+            />
             <main id="main" className="flex flex-1 flex-col gap-4 p-5">
               {children}
             </main>

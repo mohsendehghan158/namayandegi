@@ -8,6 +8,7 @@ import { Field, Input } from "@/components/ui/Field";
 import { Placeholder, FiltersBar, FilterPill, Pager } from "@/components/ui/Misc";
 import { formatRial } from "@/lib/format";
 import { products } from "@/lib/mock";
+import { QuotaLine } from "@/components/portal/QuotaLine";
 
 export const metadata: Metadata = { title: "کاتالوگ کالا" };
 
@@ -63,6 +64,7 @@ export default function CatalogPage() {
               <span className="text-ink3">قیمت شما</span>
               <b className="num font-medium text-ink">{formatRial(p.price)}</b>
             </div>
+            <QuotaLine sku={p.sku} />
             {p.variants > 1 ? (
               <Button size="sm" href={`/portal/catalog/${p.sku}`} className="w-full">
                 مشاهدهٔ تنوع‌ها

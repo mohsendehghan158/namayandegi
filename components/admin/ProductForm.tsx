@@ -3,6 +3,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Tabs } from "@/components/ui/Tabs";
 import { TableWrap, Thead, Tbody, Tr, Th, Td } from "@/components/ui/Table";
 import { Placeholder } from "@/components/ui/Misc";
+import { productTaxIds } from "@/lib/mock-features";
 
 export type ProductDraft = {
   name: string;
@@ -58,6 +59,17 @@ export function ProductForm({ product }: { product?: ProductDraft }) {
                     <Select defaultValue="۱۰٪">
                       <option>۱۰٪</option>
                     </Select>
+                  </Field>
+                  <Field
+                    label="شناسهٔ کالا/خدمت"
+                    hint="کد ۱۳ رقمی استاندارد؛ بدون آن صورتحساب در مودیان پذیرفته نمی‌شود."
+                  >
+                    <Input
+                      defaultValue={product ? productTaxIds[product.sku] : ""}
+                      placeholder="۱۳ رقم"
+                      dir="ltr"
+                      className="font-mono"
+                    />
                   </Field>
                   <Field label="وزن (کیلوگرم)">
                     <Input defaultValue={product ? "2.4" : ""} dir="ltr" />

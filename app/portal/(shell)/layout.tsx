@@ -3,6 +3,7 @@ import { Chip } from "@/components/ui/Chip";
 import { portalNav } from "@/lib/nav";
 import { formatRial } from "@/lib/format";
 import { dealer } from "@/lib/mock";
+import { portalInbox } from "@/lib/mock-features";
 
 export default function PortalShellLayout({
   children,
@@ -15,6 +16,8 @@ export default function PortalShellLayout({
       brand="لوگو شرکت"
       user={dealer.name}
       searchLabel="جستجوی کالا، کد یا بارکد…"
+      app="portal"
+      inbox={portalInbox}
       switchLabel="پنل شرکت"
       switchHref="/admin"
       alert={
