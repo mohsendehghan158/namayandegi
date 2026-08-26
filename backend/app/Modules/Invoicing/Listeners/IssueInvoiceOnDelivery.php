@@ -30,6 +30,7 @@ final class IssueInvoiceOnDelivery
             order: $event->order,
             lines: $order->invoiceLines,
             paymentTermDays: $order->paymentTermDays,
+            reservedAmount: $order->total,
         );
     }
 }

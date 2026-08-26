@@ -7,6 +7,7 @@ namespace Modules\Pricing\Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Catalog\Infrastructure\Eloquent\Product;
 use Modules\DealerNetwork\Contracts\Role;
+use Modules\Pricing\Database\Factories\PricingRuleFactory;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\SeedsPricing;
 use Tests\TestCase;
@@ -61,7 +62,7 @@ final class PriceParityTest extends TestCase
 
         $this->seedPrice($product, 1_400_000);
         $this->seedStandardRules();
-        \Modules\Pricing\Database\Factories\PricingRuleFactory::new()
+        PricingRuleFactory::new()
             ->contractPrice($dealer->id, 999_000)
             ->create(['code' => 'contract-'.$dealer->id]);
 

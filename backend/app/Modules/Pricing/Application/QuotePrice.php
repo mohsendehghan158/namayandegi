@@ -10,10 +10,10 @@ use Modules\Pricing\Contracts\PriceRequest;
 use Modules\Pricing\Contracts\PriceService;
 use Modules\Pricing\Contracts\PriceUnavailable;
 use Modules\Pricing\Contracts\QuotedPrice;
-use Modules\Shared\Domain\PaymentTerm;
 use Modules\Pricing\Domain\PriceCalculator;
 use Modules\Pricing\Domain\PricingContext;
 use Modules\Shared\Domain\Clock;
+use Modules\Shared\Domain\PaymentTerm;
 
 /**
  * تنها مسیر محاسبهٔ قیمت در کل سامانه.

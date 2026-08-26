@@ -9,9 +9,10 @@ use Illuminate\Support\Facades\Event;
 use Modules\Catalog\Infrastructure\Eloquent\Product;
 use Modules\Credit\Contracts\CreditService;
 use Modules\Ordering\Events\OrderPlaced;
+use Modules\Ordering\Infrastructure\Eloquent\Order;
+use Modules\Ordering\Infrastructure\Eloquent\OrderLineModel;
 use Modules\Quota\Application\Ports\QuotaAllocations;
 use Modules\Quota\Domain\QuotaPeriod;
-use Modules\Shared\Domain\Money;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\SeedsPricing;
 use Tests\TestCase;
@@ -103,7 +104,7 @@ final class PlaceOrderTest extends TestCase
                 'payment_term' => 'cash',
             ])->assertCreated();
 
-        $line = \Modules\Ordering\Infrastructure\Eloquent\OrderLineModel::query()->firstOrFail();
+        $line = OrderLineModel::query()->firstOrFail();
 
         // شش ماه بعد که قواعد عوض شده‌اند، «چرا این قیمت؟» هنوز جواب دارد.
         $this->assertCount(3, $line->price_trace);
@@ -160,7 +161,7 @@ final class PlaceOrderTest extends TestCase
                 'payment_term' => 'cash',
             ])->json('data.order_id');
 
-        $order = \Modules\Ordering\Infrastructure\Eloquent\Order::query()->withoutDealerScope()->findOrFail($orderId);
+        $order = Order::query()->withoutDealerScope()->findOrFail($orderId);
 
         $this->actingAs($user)
             ->postJson("/api/v1/portal/orders/{$order->number}/cancel", [
@@ -191,7 +192,7 @@ final class PlaceOrderTest extends TestCase
                 'payment_term' => 'cash',
             ])->json('data.order_id');
 
-        $order = \Modules\Ordering\Infrastructure\Eloquent\Order::query()->withoutDealerScope()->findOrFail($orderId);
+        $order = Order::query()->withoutDealerScope()->findOrFail($orderId);
 
         $this->actingAs($user)
             ->postJson("/api/v1/portal/orders/{$order->number}/cancel", ['reason' => 'نشد'])

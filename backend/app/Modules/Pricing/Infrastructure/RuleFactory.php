@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Pricing\Infrastructure;
 
 use InvalidArgumentException;
-use Modules\Shared\Domain\PaymentTerm;
 use Modules\Pricing\Domain\PricingRule;
 use Modules\Pricing\Domain\Rules\CampaignDiscount;
 use Modules\Pricing\Domain\Rules\ContractPrice;
@@ -14,6 +13,7 @@ use Modules\Pricing\Domain\Rules\TierDiscount;
 use Modules\Pricing\Domain\Rules\VolumeDiscount;
 use Modules\Pricing\Infrastructure\Eloquent\PricingRuleModel;
 use Modules\Shared\Domain\Money;
+use Modules\Shared\Domain\PaymentTerm;
 
 /**
  * تنها جایی که «ردیف دیتابیس» به «قاعدهٔ دامنه» تبدیل می‌شود.

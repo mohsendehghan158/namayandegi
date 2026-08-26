@@ -1,58 +1,202 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# بک‌اند سامانه نمایندگان
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+مونولیت ماژولار لاراول ۱۳، پشت پرتال نماینده و پنل شرکت. تک‌مخزن،
+تک‌دیتابیس. مرز ماژول یعنی مرز مالکیت کد، نه مرز شبکه.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env && php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+php artisan queue:work     # لازم است: صف مودیان از اینجا تخلیه می‌شود
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+```bash
+composer test              # ۱۳۷ تست
+composer test:unit         # دامنهٔ خالص، بدون دیتابیس (~۱۵ms)
+composer test:arch         # مرزهای ماژول
+composer test:contract     # آداپتورهای بیرونی
+```
 
-## Contributing
+## تصمیم اصلی: دو دستهٔ ماژول، نه یک الگو برای همه
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+ماژول‌ها دو دسته‌اند و صادقانه با هرکدام متفاوت رفتار می‌شود.
 
-## Code of Conduct
+**هسته** — جایی که قاعدهٔ کسب‌وکار واقعی هست. یک لایهٔ دامنهٔ خالص دارد که
+هیچ چیزی از `Illuminate` وارد نمی‌کند و بدون بوت‌شدن لاراول تست می‌شود.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| ماژول | چه چیزی واقعاً منطق دارد |
+| --- | --- |
+| `Pricing` | ترتیب و انحصار قواعد، ردِ محاسبه |
+| `Credit` | مانده مشتق، قفل ردیف، دفتر افزودنی |
+| `Ordering` | ماشین حالت، جمع سبد |
+| `Quota` | رفتار پس از اتمام، کلید دوره |
+| `Rebate` | پلکان عطف‌به‌ماسبق |
+| `Quoting` | کف قیمت مجاز و حاشیه |
+| `Invoicing` | صحت صورتحساب، صندوق خروجی |
+| `Payments` | تخصیص فیش به فاکتورهای باز |
 
-## Security Vulnerabilities
+**پشتیبان** — منطقشان «ذخیره کن و نشان بده» است: `Catalog`،
+`DealerNetwork`، `Fulfillment`، `Warranty`، `Notification`، `Audit`، `Sync`.
+اینجا لاراول معمولی کافی است. لایهٔ دامنه و Repository ساخته نشده چون
+هیچ چیزی نمی‌دهد.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+معیار تصمیم: اگر بشود برای یک ماژول جدولی از «ورودی ← خروجی مورد انتظار»
+نوشت که هیچ اشاره‌ای به دیتابیس نداشته باشد، آن ماژول هسته است.
 
-## License
+## درون یک ماژول هسته
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/Modules/Pricing/
+  Domain/            ← PHP خالص. هیچ import از Illuminate ندارد.
+    PriceCalculator.php   PricingRule.php   PriceQuote.php   Rules/…
+  Application/       ← هماهنگ‌کننده. تراکنش، رویداد، پورت‌ها.
+    QuotePrice.php   Ports/PriceListRepository.php   Ports/RuleRepository.php
+  Infrastructure/    ← Eloquent و پیاده‌سازی پورت‌ها.
+    Eloquent/DbRuleRepository.php   RuleFactory.php
+  Contracts/         ← تنها چیزی که ماژول‌های دیگر می‌بینند.
+  Http/              Controllers/ · Resources/ · Routes/{public,portal,admin}.php
+  Database/migrations · Database/Factories
+  Tests/Unit · Tests/Feature
+  PricingServiceProvider.php
+```
+
+### قاعدهٔ وابستگی
+
+`Domain` از هیچ‌کس چیزی وارد نمی‌کند. `Application` فقط از `Domain` و
+پورت‌های خودش. `Infrastructure` و `Http` از هر دو. هرگز برعکس.
+
+بین ماژول‌ها فقط `Contracts` و `Events` دیده می‌شوند. `Modules\Shared`
+هستهٔ مشترک است و همه اجازهٔ استفاده از آن را دارند.
+
+هر چهار قاعده در `tests/Arch/ModuleBoundariesTest.php` اجرا می‌شوند — مرزی
+که ابزار اجرایش نکند، ماه سوم فرو می‌ریزد.
+
+## چیزهایی که عمداً این‌طور ساخته شده‌اند
+
+**پول هرگز float نیست، و فقط یک جا گِرد می‌شود.**
+`Modules\Shared\Domain\Money` عدد صحیح ریالی نگه می‌دارد و `lessPercent()`
+تنها نقطهٔ گِردکردن است. اگر این گِردکردن در ده جا تکرار شود، جمع سبد با
+جمع ردیف‌ها یکی درنمی‌آید — همان اختلاف یک‌ریالی که نماینده تلفن می‌زند و
+می‌پرسد. قالب‌بندی فارسی کار فرانت است؛ API عدد صحیح برمی‌گرداند.
+
+**موتور قیمت رد محاسبه را حمل می‌کند.**
+قاعده‌ها از دیتابیس می‌آیند، بر اساس `priority` مرتب می‌شوند و قاعدهٔ
+انحصاری زنجیره را قطع می‌کند. نتیجه فقط یک عدد نیست: `PriceQuote::$trace`
+همان چیزی است که هم «چرا این قیمت؟» نماینده را جواب می‌دهد و هم شبیه‌ساز
+کارشناس را می‌سازد — و روی ردیف سفارش منجمد می‌شود تا شش ماه بعد هم قابل
+بازسازی باشد.
+
+شبیه‌ساز و کاتالوگ هر دو از `PriceService` رد می‌شوند.
+`PriceParityTest` می‌شکند اگر روزی مسیر محاسباتی دومی ساخته شود.
+
+**اعتبار زیر قفل خوانده می‌شود.**
+«اعتبار آزاد» یک عدد مشتق است: سقف منهای فاکتور باز منهای رزرو. اگر در
+لحظهٔ ثبت سفارش فقط خوانده شود، دو سفارش هم‌زمان از یک نمایندگی هر دو رد
+می‌شوند. `ReserveCredit` کل تصمیم را داخل تراکنش و روی ردیف `lockForUpdate`
+شده می‌گیرد.
+
+`ConcurrentReservationTest` با دو فرایند `fork` شده ثابت می‌کند دقیقاً یکی
+تأیید می‌شود؛ با برداشتن `lockForUpdate` هر دو تأیید می‌شوند و تست
+می‌شکند. دفتر اعتبار فقط افزودنی است و مانده کنارش مادی‌شده — با این کار
+هم قفل‌گذاری ارزان است، هم تفکیک مصرف قابل بازسازی.
+
+**دلیل، پارامتر اجباری است.**
+`Modules\Shared\Domain\Reason` حداقل ۱۰ نویسه می‌خواهد و
+`ReleaseCreditBlock` و `CancelOrder` آن را نه اختیاری و نه nullable
+می‌گیرند. فراموش‌کردن دلیل خطای زمان تحلیل ایستا است، نه یک ردیف خالی در
+گزارش ممیزی که سه ماه بعد کشف می‌شود. ماژول `Audit` علاوه بر این از
+رویدادها هم تغذیه می‌شود.
+
+**اتصال‌های بیرونی پورت‌اند.**
+مودیان، صیاد و حسابداری هرکدام یک پورت در `Application/Ports` دارند و سه
+پیاده‌سازی: واقعی، بدل، و (برای مودیان) ضبط‌کننده. یک تست قرارداد انتزاعی
+هست که هر پیاده‌سازی باید از آن رد شود؛ نسخهٔ واقعی با
+`#[Group('integration')]` جدا شده و در CI شبانه اجرا می‌شود.
+
+صدور صورتحساب هرگز داخل چرخهٔ درخواست نیست: در همان تراکنشی که فاکتور
+ساخته می‌شود یک ردیف «قصد ارسال» در `tax_invoice_outbox` نوشته می‌شود و
+یک job با backoff نمایی تخلیه‌اش می‌کند. اگر سرور وسط کار بمیرد، هیچ
+صورتحسابی گم نمی‌شود.
+
+**ارتباط ماژول‌ها رویدادی است.**
+وقتی سفارش تحویل می‌شود، `Ordering` رویداد `OrderDelivered` منتشر می‌کند؛
+`Invoicing` و `Rebate` و `Notification` هرکدام جداگانه گوش می‌دهند و از
+وجود یکدیگر بی‌خبرند.
+
+## سطح API
+
+`/api/v1/` از روز اول. سه سطح، هرکدام با میان‌افزار خودش:
+
+| پیشوند | مخاطب | میان‌افزار |
+| --- | --- | --- |
+| `/api/v1/…` | عمومی | `api` |
+| `/api/v1/portal/…` | کاربر نمایندگی | `api`, `auth:sanctum`, `dealer.context` |
+| `/api/v1/admin/…` | پرسنل شرکت | `api`, `auth:sanctum`, `staff` |
+
+- **احراز هویت**: Sanctum با کوکی برای پرتال و پنل؛ توکن شخصی فقط برای
+  یکپارچگی‌های ماشینی.
+- **خروجی**: همیشه API Resource یا آرایهٔ صریح. مدل Eloquent مستقیم
+  برنمی‌گردد.
+- **ثبت سفارش**: هدر `Idempotency-Key` اجباری است و میان‌افزار
+  `idempotency` پاسخ اولین تلاش را کش می‌کند. تلاش دوم همان پاسخ را با
+  هدر `Idempotent-Replay: true` می‌گیرد.
+- **دامنهٔ دید**: `DealerScope` روی مدل‌های نماینده‌دار، نه `where` دستی
+  در کنترلر. اتصال مدل به مسیر عمداً بدون scope انجام می‌شود و سپس مالکیت
+  بررسی می‌شود تا نتیجه ۴۰۳ باشد نه ۴۰۴.
+- **تاریخ**: UTC ذخیره می‌شود و در مرز تبدیل. تاریخ جلالی به‌عنوان رشته
+  ذخیره نمی‌شود.
+
+### تست نشت داده
+
+`tests/Feature/PortalDealerScopeTest.php` روی *تمام* مسیرهای
+`/api/v1/portal/*` حلقه می‌زند، هر مسیری را که مدل نماینده‌دار می‌گیرد پیدا
+می‌کند و مطمئن می‌شود کاربر نمایندگی الف با شناسهٔ نمایندگی ب ۴۰۳ می‌گیرد.
+مسیر جدیدی که مدل نماینده‌دار بگیرد خودکار وارد حلقه می‌شود و اگر برایش
+نمونه‌ای ساخته نشده باشد، تست با پیام صریح می‌شکند.
+
+این تست یک نشت واقعی پیدا کرد: اتصال مدل به مسیر پیش از تنظیم زمینهٔ
+نمایندگی اجرا می‌شد و رکورد نمایندگی دیگر با ۲۰۰ برمی‌گشت. اولویت
+میان‌افزار در `bootstrap/app.php` اصلاح شد.
+
+## تست‌ها
+
+| مجموعه | چه چیزی | سرعت |
+| --- | --- | --- |
+| `Unit` | دامنهٔ خالص، جدولی. بدون دیتابیس، بدون بوت لاراول | ~۱۵ms |
+| `Arch` | مرزهای ماژول و قاعدهٔ وابستگی | ~۱۰ms |
+| `Feature` | HTTP با دیتابیس واقعی | ~۴s |
+| `Contract` | هر آداپتور بیرونی در برابر قرارداد مشترک | جدا، در CI شبانه |
+
+تست‌های Feature روی **PostgreSQL** اجرا می‌شوند، نه SQLite در حافظه.
+قفل‌گذاری، دقت عددی و رفتار تراکنش فرق دارند — یعنی دقیقاً همان چیزهایی
+که در ماژول اعتبار اهمیت داشتند با SQLite دیده نمی‌شوند.
+
+## چیزهایی که ساخته نشده‌اند و دلیلش
+
+- **میکروسرویس** — این دامنه تراکنشی و به‌هم‌پیوسته است؛ مرز شبکه بین
+  سفارش و اعتبار فقط مشکل توزیع‌شدگی اضافه می‌کند.
+- **Event sourcing** — دفتر افزودنی برای اعتبار به‌علاوهٔ جدول ممیزی،
+  ۹۵٪ فایده را با ۱۰٪ هزینه می‌دهد.
+- **Repository روی همهٔ مدل‌ها** — فقط در ماژول‌های هسته که دامنه نباید
+  Eloquent ببیند. در کاتالوگ، Eloquent خودش لایهٔ دسترسی داده است.
+- **CQRS با دیتابیس خواندن جدا** — در این مقیاس زودهنگام است.
+- **سرویس‌های چاق** — به‌جای `OrderService` با بیست متد، هر مورد استفاده
+  یک کلاس invokable است.
+
+## کاربران نمونه
+
+`php artisan migrate --seed` سه نمایندگی و شش کاربر می‌سازد. گذرواژهٔ
+همه `password` است.
+
+| ایمیل | نقش |
+| --- | --- |
+| `dealer1@example.test` | مدیر نمایندگی البرز (نقره‌ای) |
+| `dealer2@example.test` | مدیر نمایندگی فارس (طلایی) |
+| `dealer3@example.test` | مدیر نمایندگی گیلان (برنزی) |
+| `admin@example.test` | مدیر سامانه |
+| `sales_rep@example.test` | کارشناس فروش |
+| `finance@example.test` | مالی |
+
+کاتالوگ از بدل حسابداری (`FakeErpGateway`) وارد می‌شود، پس مسیر واقعی
+همگام‌سازی از روز اول اجرا شده است: `php artisan sync:catalog`.

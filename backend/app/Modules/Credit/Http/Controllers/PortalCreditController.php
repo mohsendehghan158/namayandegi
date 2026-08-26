@@ -6,8 +6,8 @@ namespace Modules\Credit\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Modules\Credit\Contracts\CreditService;
-use Modules\Credit\Infrastructure\Eloquent\CreditLedgerEntryModel;
 use Modules\Credit\Domain\LedgerKind;
+use Modules\Credit\Infrastructure\Eloquent\CreditLedgerEntryModel;
 use Modules\Shared\Support\DealerContext;
 
 /** کارت حساب نماینده: مانده + تفکیک مصرف از روی دفتر. */

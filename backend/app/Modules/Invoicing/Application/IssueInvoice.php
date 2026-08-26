@@ -45,6 +45,7 @@ final class IssueInvoice
         array $lines,
         ?DateTimeImmutable $issuedAt = null,
         int $paymentTermDays = 0,
+        ?Money $reservedAmount = null,
     ): InvoiceId {
         $issuedAt ??= new DateTimeImmutable;
         $profile = $this->dealers->profile($dealer);
@@ -67,13 +68,17 @@ final class IssueInvoice
 
         $dueAt = $paymentTermDays > 0 ? $issuedAt->modify("+{$paymentTermDays} days") : $issuedAt;
 
-        return DB::transaction(function () use ($dealer, $order, $payload, $lineRefs, $dueAt): InvoiceId {
+        // رزرو روی مبلغ سفارش انجام شده بود، نه روی مبلغ فاکتور: مالیات
+        // بر ارزش افزوده در لحظهٔ ثبت سفارش هنوز محاسبه نشده است.
+        $reserved = $reservedAmount ?? $payload->net();
+
+        return DB::transaction(function () use ($dealer, $order, $payload, $lineRefs, $dueAt, $reserved): InvoiceId {
             $invoice = $this->invoices->store($dealer, $order, $payload, $lineRefs, $dueAt);
 
-            // مصرف اعتبار عوض نمی‌شود، فقط جنسش: رزرو ← بدهی فاکتور.
             $this->credit->convertReservationToInvoice(
                 $dealer,
-                Money::rials($payload->gross()->rials),
+                $reserved,
+                $payload->gross(),
                 $order,
                 $invoice,
             );

@@ -10,7 +10,10 @@ use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
 use Modules\DealerNetwork\Infrastructure\Eloquent\Dealer;
 use Modules\Invoicing\Infrastructure\Eloquent\InvoiceModel;
+use Modules\Notification\Infrastructure\Eloquent\NotificationDeliveryModel;
 use Modules\Ordering\Infrastructure\Eloquent\Order;
+use Modules\Payments\Infrastructure\Eloquent\ChequeModel;
+use Modules\Quoting\Infrastructure\Eloquent\QuoteModel;
 use Modules\Shared\Database\Concerns\BelongsToDealer;
 use PHPUnit\Framework\Attributes\Test;
 use ReflectionClass;
@@ -121,6 +124,9 @@ final class PortalDealerScopeTest extends TestCase
         return [
             Order::class => Order::factory()->forDealer($theirs->id)->create()->number,
             InvoiceModel::class => InvoiceModel::factory()->forDealer($theirs->id)->create()->number,
+            QuoteModel::class => QuoteModel::factory()->forDealer($theirs->id)->create()->number,
+            ChequeModel::class => ChequeModel::factory()->forDealer($theirs->id)->create()->sayad_id,
+            NotificationDeliveryModel::class => NotificationDeliveryModel::factory()->forDealer($theirs->id)->create()->id,
         ];
     }
 
@@ -185,8 +191,10 @@ final class PortalDealerScopeTest extends TestCase
     private function bodyFor(string $uri): array
     {
         // مسیرهایی که ورودی اجباری دارند نباید به‌خاطر ۴۲۲ از حلقه در بروند.
-        return str_ends_with($uri, '/cancel')
-            ? ['reason' => 'دلیلی که فقط برای عبور از اعتبارسنجی نوشته شده است.']
-            : [];
+        return match (true) {
+            str_ends_with($uri, '/cancel') => ['reason' => 'دلیلی که فقط برای عبور از اعتبارسنجی نوشته شده است.'],
+            str_ends_with($uri, '/respond') => ['decision' => 'reject'],
+            default => [],
+        };
     }
 }

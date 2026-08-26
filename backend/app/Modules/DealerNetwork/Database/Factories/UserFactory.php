@@ -24,7 +24,7 @@ final class UserFactory extends Factory
             'name' => $this->faker->name(),
             'email' => $this->faker->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => self::$password ??= Hash::make('password'),
             'role' => Role::DealerBuyer->value,
             'dealer_id' => Dealer::factory(),
             'active' => true,

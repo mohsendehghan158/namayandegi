@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Shared\Http\Middleware;
 
 use Closure;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -65,7 +66,7 @@ final class EnsureIdempotency
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
-        } catch (\Illuminate\Database\UniqueConstraintViolationException) {
+        } catch (UniqueConstraintViolationException) {
             // مسابقهٔ دو درخواست هم‌زمان با یک کلید؛ برندهٔ درج، پاسخ را می‌سازد.
             return $this->replay(
                 DB::table('idempotency_keys')->where('fingerprint', $fingerprint)->first(),

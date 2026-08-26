@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Pricing\Domain\Rules;
 
-use Modules\Shared\Domain\PaymentTerm;
 use Modules\Pricing\Domain\PricingContext;
 use Modules\Pricing\Domain\PricingRule;
 use Modules\Shared\Domain\Money;
+use Modules\Shared\Domain\PaymentTerm;
 
 /**
  * تخفیف نقدی یا جریمهٔ مهلت اعتباری. درصد منفی معنا ندارد، پس افزایش قیمت

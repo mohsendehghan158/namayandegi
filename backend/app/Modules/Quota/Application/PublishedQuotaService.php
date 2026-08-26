@@ -7,6 +7,7 @@ namespace Modules\Quota\Application;
 use Modules\Quota\Application\Ports\QuotaAllocations;
 use Modules\Quota\Contracts\QuotaService;
 use Modules\Quota\Contracts\QuotaVerdict;
+use Modules\Quota\Domain\QuotaDecision;
 use Modules\Quota\Domain\QuotaPeriod;
 use Modules\Quota\Domain\QuotaPolicy;
 use Modules\Shared\Domain\Clock;
@@ -63,7 +64,7 @@ final class PublishedQuotaService implements QuotaService
         return $this->period->keyFor($this->clock->now());
     }
 
-    private function toVerdict(\Modules\Quota\Domain\QuotaDecision $decision, bool $unlimited): QuotaVerdict
+    private function toVerdict(QuotaDecision $decision, bool $unlimited): QuotaVerdict
     {
         return new QuotaVerdict(
             allowed: $decision->allowed,

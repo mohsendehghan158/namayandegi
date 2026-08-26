@@ -8,7 +8,10 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Modules\Catalog\Infrastructure\Eloquent\Product;
 use Modules\Credit\Contracts\CreditService;
+use Modules\Credit\Infrastructure\Eloquent\CreditLedgerEntryModel;
+use Modules\DealerNetwork\Infrastructure\Eloquent\Dealer;
 use Modules\Invoicing\Application\IssueInvoice;
+use Modules\Invoicing\Application\PayloadHydrator;
 use Modules\Invoicing\Application\Ports\GatewayUnavailable;
 use Modules\Invoicing\Application\Ports\TaxInvoiceGateway;
 use Modules\Invoicing\Domain\SubmissionReceipt;
@@ -120,7 +123,7 @@ final class OutboxTest extends TestCase
         $row->forceFill(['status' => SubmissionStatus::Accepted->value])->save();
 
         app(SubmitTaxInvoice::class, ['invoiceId' => $invoice->value])
-            ->handle(app(TaxInvoiceGateway::class), app(\Modules\Invoicing\Application\PayloadHydrator::class));
+            ->handle(app(TaxInvoiceGateway::class), app(PayloadHydrator::class));
 
         $this->assertSame(1, $row->refresh()->attempts, 'سند نهایی‌شده نباید دوباره ارسال شود.');
     }
@@ -131,23 +134,54 @@ final class OutboxTest extends TestCase
         [$dealer, $product] = $this->fixtures();
         $credit = app(CreditService::class);
 
-        $credit->reserve($dealer->id(), Money::rials(2_145_000), OrderId::from(1));
-        $this->assertSame(2_145_000, $credit->snapshot($dealer->id())->reserved->rials);
+        // رزرو روی مبلغ سفارش (بدون مالیات) انجام می‌شود.
+        $orderTotal = Money::rials(1_950_000);
+        $credit->reserve($dealer->id(), $orderTotal, OrderId::from(1));
+        $this->assertSame(1_950_000, $credit->snapshot($dealer->id())->reserved->rials);
 
         app(IssueInvoice::class)(
             dealer: $dealer->id(),
             order: OrderId::from(1),
             lines: $this->lines($product),
+            reservedAmount: $orderTotal,
         );
 
         $snapshot = $credit->snapshot($dealer->id());
 
-        // مصرف کل عوض نشده، فقط جنسش: رزرو ← بدهی فاکتور.
+        // رزرو دقیقاً به اندازهٔ چیزی که گرفته شده بود آزاد می‌شود — نه به
+        // اندازهٔ مبلغ فاکتور، وگرنه ستون رزرو منفی می‌شد.
         $this->assertSame(0, $snapshot->reserved->rials);
+        $this->assertFalse($snapshot->reserved->isNegative());
+
+        // بدهی برابر مبلغ ناخالص فاکتور است: مالیات هم اعتبار مصرف می‌کند.
         $this->assertSame(2_145_000, $snapshot->invoiced->rials);
+        $this->assertSame(2_145_000, $snapshot->limit->minus($snapshot->free)->rials);
     }
 
-    /** @return array{0: \Modules\DealerNetwork\Infrastructure\Eloquent\Dealer, 1: Product} */
+    #[Test]
+    public function the_vat_difference_is_visible_in_the_ledger_rather_than_hidden(): void
+    {
+        [$dealer, $product] = $this->fixtures();
+        $orderTotal = Money::rials(1_950_000);
+
+        app(CreditService::class)->reserve($dealer->id(), $orderTotal, OrderId::from(1));
+
+        app(IssueInvoice::class)(
+            dealer: $dealer->id(),
+            order: OrderId::from(1),
+            lines: $this->lines($product),
+            reservedAmount: $orderTotal,
+        );
+
+        $posted = CreditLedgerEntryModel::query()
+            ->where('kind', 'invoice_posted')
+            ->firstOrFail();
+
+        $this->assertSame(-2_145_000, $posted->delta_rials);
+        $this->assertSame(195_000, $posted->meta['vat']);
+    }
+
+    /** @return array{0: Dealer, 1: Product} */
     private function fixtures(): array
     {
         return [$this->dealerWithCredit(), Product::factory()->create()];

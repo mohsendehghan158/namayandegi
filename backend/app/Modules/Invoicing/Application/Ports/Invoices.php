@@ -18,7 +18,7 @@ interface Invoices
     /**
      * فاکتور و ردیف «قصد ارسال» با هم نوشته می‌شوند.
      *
-     * @param  list<array{product_id:int,sku:string,name:string}>  $lineRefs ارجاع ردیف‌ها به کاتالوگ
+     * @param  list<array{product_id:int,sku:string,name:string}>  $lineRefs  ارجاع ردیف‌ها به کاتالوگ
      */
     public function store(
         DealerId $dealer,

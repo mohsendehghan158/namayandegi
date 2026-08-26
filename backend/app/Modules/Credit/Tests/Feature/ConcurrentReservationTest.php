@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Modules\Credit\Tests\Feature;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\DB;
 use Modules\Credit\Contracts\CreditService;
-use Modules\DealerNetwork\Infrastructure\Eloquent\Dealer;
 use Modules\Shared\Domain\Money;
 use Modules\Shared\Domain\OrderId;
-use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
@@ -102,7 +102,7 @@ final class ConcurrentReservationTest extends TestCase
                 'select * from credit_accounts where dealer_id = ? for update nowait',
                 [$dealer->id],
             );
-        } catch (\Illuminate\Database\QueryException $e) {
+        } catch (QueryException $e) {
             $blocked = str_contains($e->getMessage(), '55P03') || str_contains($e->getMessage(), 'could not obtain lock');
         }
 

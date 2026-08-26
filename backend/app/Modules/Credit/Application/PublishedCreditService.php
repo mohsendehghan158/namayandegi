@@ -25,6 +25,7 @@ final class PublishedCreditService implements CreditService
         private readonly ReserveCredit $reserve,
         private readonly ReleaseReservation $release,
         private readonly ConvertReservationToInvoice $convert,
+        private readonly RecordPayment $payment,
         private readonly CreditAccounts $accounts,
     ) {}
 
@@ -51,11 +52,17 @@ final class PublishedCreditService implements CreditService
 
     public function convertReservationToInvoice(
         DealerId $dealer,
-        Money $amount,
+        Money $reserved,
+        Money $invoiced,
         OrderId $order,
         InvoiceId $invoice,
     ): void {
-        ($this->convert)($dealer, $amount, $order, $invoice);
+        ($this->convert)($dealer, $reserved, $invoiced, $order, $invoice);
+    }
+
+    public function recordPayment(DealerId $dealer, Money $amount, InvoiceId $invoice): void
+    {
+        ($this->payment)($dealer, $amount, $invoice);
     }
 
     public function snapshot(DealerId $dealer): CreditSnapshot

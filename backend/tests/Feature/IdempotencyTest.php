@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Catalog\Infrastructure\Eloquent\Product;
 use Modules\Credit\Contracts\CreditService;
+use Modules\DealerNetwork\Infrastructure\Eloquent\User;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\SeedsPricing;
 use Tests\TestCase;
@@ -105,7 +106,7 @@ final class IdempotencyTest extends TestCase
         );
     }
 
-    /** @return array{0: \Modules\DealerNetwork\Infrastructure\Eloquent\User, 1: array<string, mixed>} */
+    /** @return array{0: User, 1: array<string, mixed>} */
     private function scenario(): array
     {
         $dealer = $this->dealerWithCredit(tier: 'gold');

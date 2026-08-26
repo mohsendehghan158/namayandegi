@@ -6,8 +6,8 @@ namespace Modules\Pricing\Infrastructure\Eloquent;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Pricing\Database\Factories\PriceListFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Pricing\Database\Factories\PriceListFactory;
 
 final class PriceListModel extends Model
 {
