@@ -2,28 +2,25 @@
   "name": "namayandegi",
   "version": "0.1.0",
   "private": true,
+  "description": "سامانه نمایندگان — پرتال نماینده و پنل شرکت، روی یک API لاراول",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "setup": "npm run setup:backend && npm run setup:frontend",
+    "setup:backend": "cd backend && composer install && php -r \"file_exists('.env') || copy('.env.example', '.env');\" && php artisan key:generate --ansi && php artisan migrate --seed",
+    "setup:frontend": "cd frontend && npm install && node -e \"require('fs').existsSync('.env.local')||require('fs').copyFileSync('.env.example','.env.local')\"",
+
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && php artisan serve --port=8000",
+    "dev:queue": "cd backend && php artisan queue:work",
+
+    "build": "cd frontend && npm run build",
+    "lint": "cd frontend && npm run lint",
+    "typecheck": "cd frontend && npm run typecheck",
+    "test": "cd backend && composer test",
+
+    "demo": "cd frontend && npm run demo"
   },
-  "dependencies": {
-    "clsx": "^2.1.1",
-    "next": "16.3.3",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "tailwind-merge": "^3.6.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.3",
-    "node-html-parser": "^9.0.1",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Modules\DealerNetwork\Http\Resources\AuthenticatedUserResource;
+use Modules\DealerNetwork\Infrastructure\Eloquent\User;
 
 final class AuthController
 {
@@ -27,7 +28,7 @@ final class AuthController
 
         $request->session()->regenerate();
 
-        return (new AuthenticatedUserResource($request->user()))->response();
+        return (new AuthenticatedUserResource($this->withDealer($request)))->response();
     }
 
     public function logout(Request $request): JsonResponse
@@ -41,6 +42,19 @@ final class AuthController
 
     public function me(Request $request): AuthenticatedUserResource
     {
-        return new AuthenticatedUserResource($request->user());
+        return new AuthenticatedUserResource($this->withDealer($request));
+    }
+
+    /**
+     * نمایندگی کاربر بارگذاری می‌شود چون پرتال از همان لحظهٔ ورود لازمش
+     * دارد: نام روی هدر و سطح روی قیمت‌های کاتالوگ. بدون این، فیلد
+     * `dealer` در پاسخ اصلاً ظاهر نمی‌شود و کلاینت فکر می‌کند کاربر به
+     * هیچ نمایندگی وصل نیست.
+     */
+    private function withDealer(Request $request): User
+    {
+        $user = $request->user();
+
+        return $user->dealer_id === null ? $user : $user->load('dealer');
     }
 }

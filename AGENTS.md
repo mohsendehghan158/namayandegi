@@ -1,9 +1,38 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# سامانه نمایندگان — تک‌مخزن
 
-# This is NOT the Next.js you know
+دو برنامه، دو پوشه، یک مخزن:
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+| پوشه | چیست | پورت توسعه |
+| --- | --- | --- |
+| `frontend/` | Next.js (App Router) — پرتال نماینده و پنل شرکت | `3000` |
+| `backend/` | لاراول، مونولیت ماژولار — تنها منبع حقیقت داده | `8000` |
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+پیش از تغییر در هر کدام، `AGENTS.md` همان پوشه را بخوانید؛ قواعد هر
+برنامه آنجاست و اینجا تکرار نمی‌شود.
 
-<!-- END:nextjs-agent-rules -->
+## قرارداد بین این دو
+
+فرانت هیچ‌وقت به دیتابیس دست نمی‌زند و بک‌اند هیچ HTML نمی‌سازد. تنها
+مرز، API نسخه‌دار زیر است:
+
+```
+POST /api/v1/login  ·  GET /api/v1/me  ·  POST /api/v1/logout
+GET|POST /api/v1/portal/…     ← نماینده (auth:sanctum + dealer.context)
+GET|POST /api/v1/admin/…      ← کارکنان شرکت (auth:sanctum + staff)
+```
+
+سه قاعده که با review نگه داشته می‌شوند:
+
+1. **مبلغ همیشه عدد صحیح ریالی است.** بک‌اند هرگز رشتهٔ قالب‌بندی‌شده
+   نمی‌فرستد؛ قالب‌بندی فارسی کار `frontend/lib/format.ts` است.
+2. **احراز هویت با کوکی نشست است، نه توکن در localStorage.** فرانت در
+   توسعه مسیر `/api` را به بک‌اند proxy می‌کند تا کوکی same-origin بماند.
+3. **هر مسیری که تکرارش پول خرج می‌کند کلید یکتا می‌خواهد.** کلاینت
+   فرانت (`frontend/lib/api/http.ts`) خودش `Idempotency-Key` می‌سازد.
+
+## اجرا
+
+```bash
+npm run setup     # composer install + npm install در دو پوشه
+npm run dev       # هر دو با هم
+```
